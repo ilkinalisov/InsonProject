@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inson - AI Text Humanizer</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-title">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="inson logo" class="header-logo">
+                <h1>inson</h1>
+            </div>
+            <p class="subtitle">Transform AI-generated text to sound more natural and human-written</p>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="sun-icon">&#9728;</span>
+                <span class="moon-icon">&#9790;</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="editor-section">
+                <div class="view-toggle">
+                    <button id="sideBySideBtn" class="view-btn active">Side by Side</button>
+                    <button id="toggleViewBtn" class="view-btn">Toggle View</button>
+                </div>
+
+                <div class="editors-container" id="editorsContainer">
+                    <div class="editor-panel" id="inputPanel">
+                        <div class="panel-header">
+                            <h3>Original Text</h3>
+                            <div class="panel-actions">
+                                <button id="loadSampleBtn" class="btn-small">Load Sample</button>
+                                <button id="clearInputBtn" class="btn-small">Clear</button>
+                            </div>
+                        </div>
+                        <textarea
+                            id="inputText"
+                            placeholder="Paste your AI-generated text here..."
+                            aria-label="Input text area"
+                        ></textarea>
+                        <div class="panel-footer">
+                            <span id="inputStats">0 characters | 0 words</span>
+                            <div class="ai-score" id="inputScore">
+                                <span class="score-label">AI Score:</span>
+                                <span class="score-value" id="inputScoreValue">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-panel" id="outputPanel">
+                        <div class="panel-header">
+                            <h3>Humanized Text</h3>
+                            <div class="panel-actions">
+                                <button id="copyOutputBtn" class="btn-small" disabled>Copy</button>
+                            </div>
+                        </div>
+                        <textarea
+                            id="outputText"
+                            placeholder="Humanized text will appear here..."
+                            readonly
+                            aria-label="Output text area"
+                        ></textarea>
+                        <div class="panel-footer">
+                            <span id="outputStats">0 characters | 0 words</span>
+                            <div class="ai-score" id="outputScore">
+                                <span class="score-label">AI Score:</span>
+                                <span class="score-value" id="outputScoreValue">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="humanizeBtn" class="btn-primary" disabled>
+                        <span class="btn-text">Humanize</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span>
+                            Processing...
+                        </span>
+                    </button>
+                    <button id="analyzeBtn" class="btn-secondary" disabled>
+                        Analyze Only
+                    </button>
+                </div>
+            </div>
+
+            <div class="changes-panel" id="changesPanel" style="display: none;">
+                <div class="changes-header">
+                    <h3>Changes Made</h3>
+                    <span class="changes-count" id="changesCount">0 changes</span>
+                </div>
+                <div class="score-comparison" id="scoreComparison">
+                    <div class="score-box before">
+                        <span class="label">Before</span>
+                        <span class="value" id="scoreBefore">--</span>
+                    </div>
+                    <div class="score-arrow">&#8594;</div>
+                    <div class="score-box after">
+                        <span class="label">After</span>
+                        <span class="value" id="scoreAfter">--</span>
+                    </div>
+                    <div class="score-reduction" id="scoreReduction">
+                        <span class="reduction-value">-0%</span>
+                    </div>
+                </div>
+                <ul class="changes-list" id="changesList"></ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>inson - Transform AI-generated text into natural prose</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
